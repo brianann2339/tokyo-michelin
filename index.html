@@ -784,6 +784,16 @@
           return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c];
         });
       }
+      function gmUrl(d) {
+        var m = /place_id:([\w-]+)/.exec(d.gm);
+        if (!m) return d.gm;
+        return (
+          "https://www.google.com/maps/search/?api=1&query=" +
+          encodeURIComponent(d.n) +
+          "&query_place_id=" +
+          m[1]
+        );
+      }
       function card(d) {
         var b = "";
         if (d.m) {
@@ -823,7 +833,7 @@
             '<a class="lnk" target="_blank" rel="noopener noreferrer" href="' + d.u + '">Tabelog ↗</a>';
         if (d.gm)
           links +=
-            '<a class="lnk" target="_blank" rel="noopener noreferrer" href="' + d.gm + '">Google地圖 ↗</a>';
+            '<a class="lnk" target="_blank" rel="noopener noreferrer" href="' + gmUrl(d) + '">Google地圖 ↗</a>';
         if (d.pk)
           links +=
             '<a class="lnk pk" target="_blank" rel="noopener noreferrer" href="' +
